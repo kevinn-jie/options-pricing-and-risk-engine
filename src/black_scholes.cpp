@@ -17,10 +17,10 @@ const double n(const double x)
 //       See: A Tour of C++, 1.10 [23] and [24], p. 19
 // TODO: rename black_scholes to black_scholes_call (it prices only calls)
 //       See: A Tour of C++, 1.10 [7], p. 19
-// TODO: add a header and a namespace (when a second file needs the pricer)
-//       See: A Tour of C++, 3.5 [3] and [6], p. 42
 // TODO: replace std::sqrt(2.0) with std::numbers::sqrt2 (C++20 compile-time constant)
 //       See: A Tour of C++, 17.9, p. 234; Beautiful C++, 4.4 (Con.5), p. 213
+// TODO: add a header and a namespace (when a second file needs the pricer)
+//       See: A Tour of C++, 3.5 [3] and [6], p. 42
 // TODO: return double, not const double (const has no effect here)
 //       See: C++ Core Guidelines (online), F.49
 

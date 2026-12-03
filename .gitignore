@@ -1,1 +1,3 @@
 .claude/used_documentation/
+.vscode
+build/*

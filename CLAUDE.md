@@ -54,10 +54,11 @@ Nothing yet. The architecture is very simple.
 
 Documentation used for programming:
 
-* [A Tour of C++ (Third Edition)](.claude/used_documentation/a_tour_of_cpp_3rd_edition.pdf)
+* [A Tour of C++ (3rd Edition)](.claude/used_documentation/a_tour_of_cpp_3rd_edition.pdf)
 * Beautiful C++
-* [C++ Software Design (First Edition)](.claude/used_documentation/cpp_software_design_1st_edition.pdf)
+* [C++ Software Design (1st Edition)](.claude/used_documentation/cpp_software_design_1st_edition.pdf)
 
 Documentation used for mathematics:
 
 * [Lecture 7: Black-Scholes Theory](.claude/used_documentation/lecture_7_black-scholes_theory.pdf)
+* [Options, Futures, and Other Derivatives (8th Edition)](.claude/used_documentation/options_futures_and_other_derivatives_8th_edition.pdf)

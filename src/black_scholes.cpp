@@ -12,7 +12,7 @@ const double normal_cdf(const double x)
 //       See: Options, Futures, and Other Derivatives, 14.6, p. 310 (t == 0); 14.8, p. 315 (sigma == 0)
 // TODO: assert preconditions (s, k, t, and sigma must be positive; do not rely on errno)
 //       See: A Tour of C++, 4.3, p. 45; Beautiful C++, 3.5 (E.28), p. 159
-// TODO: group the five double parameters into a struct (they are easy to swap by mistake)
+// TODO: group the five doubleeee parameters into a struct (they are easy to swap by mistake)
 //       See: Beautiful C++, 2.2 (I.23), p. 71; A Tour of C++, 2.6 [2], p. 28
 // TODO: add a header and a namespace (when a second file needs the pricer)
 //       See: A Tour of C++, 3.5 [3] and [6], p. 42

@@ -46,7 +46,7 @@ The core domains of technology used in this entire process will be the simulatio
 
 ### Current State
 
-We just implemented a readable, workable Black-Scholes pricer. It needs some refining, as stated in the comments above the black-scholes function, but it does not need optimization until a benchmark is run.
+We just implemented a readable, workable Black-Scholes pricer. It needs some refining, as stated in the comments above the black-scholes function, but it does not need optimization until a benchmark is run. Consequently, we are now refactoring and beginning to implement the Monte Carlo Geometric Brownian Motion pricer.
 
 ## Commands and Workflows
 

@@ -55,7 +55,7 @@ Nothing yet. The architecture is very simple.
 Documentation used for programming:
 
 * [A Tour of C++ (3rd Edition)](.claude/used_documentation/a_tour_of_cpp_3rd_edition.pdf)
-* Beautiful C++
+* Beautiful C++ (1st Edition)
 * [C++ Software Design (1st Edition)](.claude/used_documentation/cpp_software_design_1st_edition.pdf)
 
 Documentation used for mathematics:

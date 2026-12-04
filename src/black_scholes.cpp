@@ -1,6 +1,13 @@
 #include <cmath>
 #include <numbers>
 
+// TODO: add a header and a namespace (when a second file needs the pricer)
+//       See: A Tour of C++, 3.5 [3] and [6], p. 42
+
+// TODO: fix t == 0 and sigma == 0 via math
+//       See: Options, Futures, and Other Derivatives, 14.6, p. 310 (t == 0); 14.8, p. 315 (sigma == 0)
+// TODO: assert preconditions (s, k, t, and sigma must be positive; do not rely on errno)
+//       See: A Tour of C++, 4.3, p. 45; Beautiful C++, 3.5 (E.28), p. 159
 // NOTE: Black-Scholes variables are same type (I.24)
 template <typename T, typename Tag>
 struct StrongType
@@ -32,13 +39,6 @@ double normal_cdf(double const x) noexcept
 
 // TODO: batch via arrays (after benchmark)
 //       See: A Tour of C++, 17.10 [4], p. 235
-// TODO: fix t == 0 and sigma == 0 via math
-//       See: Options, Futures, and Other Derivatives, 14.6, p. 310 (t == 0); 14.8, p. 315 (sigma == 0)
-// TODO: assert preconditions (s, k, t, and sigma must be positive; do not rely on errno)
-//       See: A Tour of C++, 4.3, p. 45; Beautiful C++, 3.5 (E.28), p. 159
-// TODO: add a header and a namespace (when a second file needs the pricer)
-//       See: A Tour of C++, 3.5 [3] and [6], p. 42
-
 double black_scholes_calls(BlackScholesVariables const& variables) noexcept
 {
     double const sigma = variables.sigma.value;

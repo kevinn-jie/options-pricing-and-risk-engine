@@ -1,6 +1,7 @@
 #include <cmath>
 #include <numbers>
 
+// NOTE: Black-Scholes variables are same type (I.24)
 template <typename T, typename Tag>
 struct StrongType
 {
@@ -14,6 +15,7 @@ using SpotPrice = StrongType<double, struct SpotPriceTag>;
 using StrikePrice = StrongType<double, struct StrikePriceTag>;
 using ExpirationTime = StrongType<double, struct ExpirationTimeTag>;
 
+// NOTE: black_scholes_calls takes many arguments (Beautiful C++ 71)
 struct BlackScholesVariables
 {
     Sigma sigma;

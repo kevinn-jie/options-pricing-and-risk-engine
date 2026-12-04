@@ -1,7 +1,29 @@
 #include <cmath>
 #include <numbers>
 
-const double normal_cdf(const double x)
+template <typename T, typename Tag>
+struct StrongType
+{
+    explicit constexpr StrongType(T value_) noexcept : value(value_) {}
+    T value;
+};
+
+using Sigma = StrongType<double, struct SigmaTag>;
+using InterestRate = StrongType<double, struct InterestRateTag>;
+using SpotPrice = StrongType<double, struct SpotPriceTag>;
+using StrikePrice = StrongType<double, struct StrikePriceTag>;
+using ExpirationTime = StrongType<double, struct ExpirationTimeTag>;
+
+struct BlackScholesVariables
+{
+    Sigma sigma;
+    InterestRate r;
+    SpotPrice s;
+    StrikePrice k;
+    ExpirationTime t;
+};
+
+double normal_cdf(double const x) noexcept
 {
     return 0.5 * std::erfc(-x / std::numbers::sqrt2);
 }
@@ -12,18 +34,22 @@ const double normal_cdf(const double x)
 //       See: Options, Futures, and Other Derivatives, 14.6, p. 310 (t == 0); 14.8, p. 315 (sigma == 0)
 // TODO: assert preconditions (s, k, t, and sigma must be positive; do not rely on errno)
 //       See: A Tour of C++, 4.3, p. 45; Beautiful C++, 3.5 (E.28), p. 159
-// TODO: group the five doubleeee parameters into a struct (they are easy to swap by mistake)
-//       See: Beautiful C++, 2.2 (I.23), p. 71; A Tour of C++, 2.6 [2], p. 28
 // TODO: add a header and a namespace (when a second file needs the pricer)
 //       See: A Tour of C++, 3.5 [3] and [6], p. 42
 
-double black_scholes_calls(const double sigma, const double r, const double s, const double k, const double t) noexcept
+double black_scholes_calls(BlackScholesVariables const& variables) noexcept
 {
-    const double total_volatility = sigma * std::sqrt(t);
-    const double d1 = (1.0 / total_volatility) * (std::log(s / k) + (r + (sigma * sigma) / 2) * t);
-    const double d2 = d1 - total_volatility;
-    const double pv_k = k * std::exp(-r * t);
+    double const sigma = variables.sigma.value;
+    double const r = variables.r.value;
+    double const s = variables.s.value;
+    double const k = variables.k.value;
+    double const t = variables.t.value;
 
-    const double c = normal_cdf(d1) * s - normal_cdf(d2) * pv_k;
+    double const total_volatility = sigma * std::sqrt(t);
+    double const d1 = (1.0 / total_volatility) * (std::log(s / k) + (r + (sigma * sigma) / 2) * t);
+    double const d2 = d1 - total_volatility;
+    double const pv_k = k * std::exp(-r * t);
+
+    double const c = normal_cdf(d1) * s - normal_cdf(d2) * pv_k;
     return c;
 }

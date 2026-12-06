@@ -33,7 +33,7 @@ This is a financial, but largely mathematical, quantitative analysis. The goal o
 * Report Greeks
 * Combine and save data
 
-Here is the math behind it. Stochastic calculus and statistics is used in Geometric Brownian Motion and Itô's Lemma to model asset price paths via Monte Carlo simulations.Integration and u-substitution is involved in the integration of probability density functions (like the Black-Scholes cumulative normal distribution). U-substitution transforms these unbounded integrals into finite bounds for fast numerical quadrature. Complex derivation is present when calculating the Greeks.
+Here is the math behind it. Stochastic calculus and statistics is used in Geometric Brownian Motion and Itô's Lemma to model asset price paths via Monte Carlo simulations. Integration and u-substitution is involved in the integration of probability density functions (like the Black-Scholes cumulative normal distribution). U-substitution transforms these unbounded integrals into finite bounds for fast numerical quadrature. Complex derivation is present when calculating the Greeks.
 
 The core domains of technology used in this entire process will be the simulation and integration worker nodes via C++ for speed, which will distribute workloads over raw TCP or UDP sockets. Python will control nodes to ingest live market feeds from the internet, aggregate results, and log tick data into a time-series database. Together with the math, this project has six major sprints:
 
@@ -46,11 +46,11 @@ The core domains of technology used in this entire process will be the simulatio
 
 ### Programming Conventions
 
-We adhere to our sole sources of truth for good C++ practices, rarely web searching for other sources. The sources we obey are listed in [project documentation references](#project-documentation-references): A Tour of C++ (3rd Edition), Beautiful C++ (1st Edition), C++ Software Design (1st Edition). Consequently, we also aim to develop utilizing the C++20 library, modern C++.
+You will adhere to the user's sole sources of truth for good C++ practices, rarely web searching for other sources. The sources the user obeys are listed in [project documentation references](#project-documentation-references): A Tour of C++ (3rd Edition), Beautiful C++ (1st Edition), C++ Software Design (1st Edition). Consequently, you should also aim to develop code while utilizing the C++20 library and other modern C++ features.
 
 ### Current State
 
-We just finished refining the Black-Scholes pricer, so we are beginning to work on the Monte Carlo GBM pricer with greeks.
+The user has just finished refining the Black-Scholes pricer, so the user is beginning to work on the Monte Carlo GBM pricer with greeks.
 
 ## Commands and Workflows
 

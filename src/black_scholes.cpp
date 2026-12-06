@@ -3,9 +3,8 @@
 #include <numbers>
 #include <stdexcept>
 
-// TODO: add a header and a namespace (when a second file needs the pricer)
+// TODO: add header and namespace when second file needs pricer
 //       See: A Tour of C++, 3.5 [3] and [6], p. 42
-// TODO: add check policy changes to project documentation
 
 // NOTE: check policies for Black-Scholes variables
 struct Positive
@@ -38,7 +37,7 @@ struct Unchecked
     static constexpr char const* rule = ""; 
 };
 
-// NOTE: Black-Scholes variables are same type (I.24)
+// NOTE: Black-Scholes variables are same type (C++ Core Guideline I.24)
 template <typename T, typename Tag, typename Check = Unchecked>
 class StrongType
 {
@@ -60,7 +59,7 @@ using SpotPrice = StrongType<double, struct SpotPriceTag, Positive>;
 using StrikePrice = StrongType<double, struct StrikePriceTag, Positive>;
 using ExpirationTime = StrongType<double, struct ExpirationTimeTag, NonNegative>;
 
-// NOTE: black_scholes_call takes many arguments (I.24)
+// NOTE: black_scholes_call takes many arguments (C++ Core Guideline I.24)
 struct BlackScholesVariables
 {
     Sigma sigma;
@@ -75,7 +74,7 @@ double normal_cdf(double const x) noexcept
     return 0.5 * std::erfc(-x / std::numbers::sqrt2);
 }
 
-// TODO: batch via arrays (after benchmark)
+// TODO: batch via arrays after benchmark
 //       See: A Tour of C++, 17.10 [4], p. 235
 double black_scholes_call(BlackScholesVariables const& variables) noexcept
 {

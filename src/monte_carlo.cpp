@@ -7,8 +7,8 @@
 
 namespace pricing
 {
-    // TODO: replace std::normal_distribution (its output differs between standard libraries)
-    //       See: A Tour of C++, 17.10 [7], p. 235; WG21 P2059R0
+    // NOTE: same seed and build give same result (distributions and std::exp differ between libraries)
+    // TODO: give each worker stream that does not overlap (when work is split across machines)
     MonteCarloResult monte_carlo_call(OptionInputs const& inputs, MonteCarloSettings const& settings) noexcept
     {
         double const sigma = inputs.sigma.value;
@@ -52,7 +52,7 @@ namespace pricing
         double const variance = sum_squared_deviations / static_cast<double>(paths - 1);
         double const standard_error = std::sqrt(variance / static_cast<double>(paths));
 
-        // NOTE: discount scales the mean and its error (Hull, 20.6)
+        // NOTE: discount scales mean and error (Hull, 20.6)
         return {discount * mean, discount * standard_error};
     }
 }

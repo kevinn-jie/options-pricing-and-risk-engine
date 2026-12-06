@@ -18,7 +18,7 @@ namespace pricing
         static constexpr char const* rule = "value must be at least 2";
     };
 
-    // NOTE: path count and seed are both integers (I.24)
+    // NOTE: path count and seed are integers (I.24)
     using PathCount = StrongType<std::uint64_t, struct PathCountTag, AtLeastTwo>;
     using Seed = StrongType<std::uint64_t, struct SeedTag, Unchecked>;
 
@@ -28,7 +28,7 @@ namespace pricing
         Seed seed;
     };
 
-    // NOTE: price and its error are returned together (F.21)
+    // NOTE: price and error returned together (F.21)
     struct MonteCarloResult
     {
         double price;

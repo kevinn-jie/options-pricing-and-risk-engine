@@ -9,6 +9,8 @@
 
 namespace
 {
+    // TODO: replace the global failure count with a returned result (check() changes hidden state)
+    //       See: C++ Core Guidelines, I.2
     int failures = 0;
 
     void check(bool const condition, char const* name)
@@ -21,6 +23,8 @@ namespace
         }
     }
 
+    // TODO: take the strong types instead of five doubles (swapped arguments compile with no error)
+    //       See: C++ Core Guidelines, I.24
     pricing::OptionInputs make_inputs(double sigma, double r, double s, double k, double t)
     {
         return {
@@ -48,6 +52,8 @@ namespace
         return false;
     }
 
+    // TODO: name the 0.005 tolerance (it is half of the last digit that Hull prints)
+    //       See: A Tour of C++, 1.10 [20], p. 19; C++ Core Guidelines, ES.45
     // NOTE: Hull, Example 14.6, p. 315 (c = 4.76)
     void test_black_scholes_hull_14_6()
     {
@@ -59,6 +65,8 @@ namespace
         );
     }
 
+    // TODO: name the 0.0005 tolerance (it is half of the last digit that Hull prints)
+    //       See: A Tour of C++, 1.10 [20], p. 19; C++ Core Guidelines, ES.45
     // NOTE: Hull, Example 20.8, p. 451 (BSM price = 4.817)
     void test_black_scholes_hull_20_8()
     {
@@ -115,6 +123,8 @@ namespace
         }
     }
 
+    // TODO: name the 1.9 and 2.1 bounds (the reason for the band around 2 is not stated)
+    //       See: A Tour of C++, 1.10 [20], p. 19; C++ Core Guidelines, ES.45
     // NOTE: standard error falls as 1 / sqrt(paths) (Hull, 20.6)
     void test_monte_carlo_standard_error_scaling()
     {

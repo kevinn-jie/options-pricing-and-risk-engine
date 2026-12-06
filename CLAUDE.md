@@ -46,7 +46,7 @@ The core domains of technology used in this entire process will be the simulatio
 
 ### Programming Conventions
 
-You will adhere to the user's sole sources of truth for good C++ practices, rarely web searching for other sources. The sources the user obeys are listed in [project documentation references](#project-documentation-references): A Tour of C++ (3rd Edition), Beautiful C++ (1st Edition), C++ Software Design (1st Edition). Consequently, you should also aim to develop code while utilizing the C++20 library and other modern C++ features.
+You will adhere to the user's sole sources of truth for good C++ practices, rarely web searching for other sources. The sources the user obeys are listed in [project documentation references](#project-documentation-references): A Tour of C++ (3rd Edition), Beautiful C++ (1st Edition), C++ Software Design (1st Edition). Consequently, you will also aim to develop code while utilizing the C++20 library and other modern C++ features.
 
 ### Current State
 

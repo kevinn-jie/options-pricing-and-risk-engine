@@ -1,7 +1,4 @@
-#include <algorithm>
-#include <cmath>
-#include <numbers>
-#include <stdexcept>
+import std;
 
 // TODO: add header and namespace when second file needs pricer
 //       See: A Tour of C++, 3.5 [3] and [6], p. 42

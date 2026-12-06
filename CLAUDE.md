@@ -56,13 +56,7 @@ We just finished refining the Black-Scholes pricer, so we are beginning to work 
 
 ### Build and Test
 
-Run this command from the repository root (g++, C++20). It builds the pricers and the tests into `build/`, then runs the tests. The test program returns 1 if a check fails.
-
-```bash
-mkdir -p build
-g++ -std=c++20 -O2 -Wall -Wextra -Isrc src/black_scholes.cpp src/monte_carlo.cpp tests/test_pricing.cpp -o build/test_pricing.exe
-./build/test_pricing.exe
-```
+Nothing here yet.
 
 ## Project Documentation References
 

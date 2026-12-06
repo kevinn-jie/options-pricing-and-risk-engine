@@ -44,6 +44,10 @@ The core domains of technology used in this entire process will be the simulatio
 * Split Work Across Machines
 * Add Time-Series Database
 
+### Programming Conventions
+
+We adhere to our sole sources of truth for good C++ practices, rarely web searching for other sources. The sources we obey are listed in [project documentation references](#project-documentation-references): A Tour of C++ (3rd Edition), Beautiful C++ (1st Edition), C++ Software Design (1st Edition). Consequently, we also aim to develop utilizing the C++20 library, modern C++.
+
 ### Current State
 
 We just finished refining the Black-Scholes pricer, so we are beginning to work on the Monte Carlo GBM pricer with greeks.

@@ -1,5 +1,4 @@
 .claude/used_documentation/
-.vscode
 build/*
 !build/.gitkeep
 gcm.cache/

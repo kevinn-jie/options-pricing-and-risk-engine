@@ -4,7 +4,7 @@ import std;
 //       See: A Tour of C++, 3.5 [3] and [6], p. 42
 
 // NOTE: check policies for Black-Scholes variables
-struct Positive{
+struct Positive {
     static constexpr bool is_valid(double value) noexcept {
         return value > 0.0;
     }
